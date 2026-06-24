@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Prediction History{% endblock %}
+{% block content %}
+<div class="container">
+  <h2 class="mb-3" data-i18n="history_heading">Prediction History</h2>
+  <div class="table-responsive card p-3 shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-success">
+        <tr>
+          <th>#</th><th>N</th><th>P</th><th>K</th><th>Temp</th><th>Humidity</th><th>pH</th><th>Rainfall</th>
+          <th>Predicted Crop</th><th>Confidence</th><th>Top 3</th><th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r['id'] }}</td>
+          <td>{{ r['n'] }}</td><td>{{ r['p'] }}</td><td>{{ r['k'] }}</td>
+          <td>{{ r['temperature'] }}</td><td>{{ r['humidity'] }}</td><td>{{ r['ph'] }}</td><td>{{ r['rainfall'] }}</td>
+          <td class="text-capitalize fw-bold text-success">{{ r['predicted_crop'] }}</td>
+          <td>{{ r['confidence'] }}%</td>
+          <td>{{ r['top3'] }}</td>
+          <td>{{ r['created_at'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="12" class="text-center text-muted">No predictions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

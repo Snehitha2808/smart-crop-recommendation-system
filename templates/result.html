@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card shadow-sm col-lg-8 mx-auto p-4 text-center result-card">
+    <i class="fa-solid fa-leaf result-icon"></i>
+    <h2 class="mt-2" data-i18n="result_heading">Recommended Crop</h2>
+    <h1 class="text-success fw-bold text-capitalize">{{ crop }}</h1>
+    <div class="progress my-3" style="height: 24px;">
+      <div class="progress-bar bg-success" style="width: {{ confidence }}%;">{{ confidence }}%</div>
+    </div>
+    <p class="text-muted" data-i18n="confidence_label">Model confidence score</p>
+
+    <a href="{{ url_for('crop_info_page', crop_name=crop) }}" class="btn btn-outline-success btn-sm mb-3">
+      <i class="fa-solid fa-circle-info"></i> <span data-i18n="view_crop_info">View Crop Details & Fertilizer Tips</span>
+    </a>
+
+    <hr>
+    <h5 data-i18n="top3_heading">Top 3 Recommendations</h5>
+    <div class="row g-3 mt-2">
+      {% for item in top3 %}
+      <div class="col-md-4">
+        <div class="card p-3 top3-card">
+          <strong class="text-capitalize">{{ item.crop }}</strong>
+          <div class="progress mt-2" style="height: 10px;">
+            <div class="progress-bar bg-info" style="width: {{ item.confidence }}%;"></div>
+          </div>
+          <small>{{ item.confidence }}%</small>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if info %}
+    <hr>
+    <div class="text-start">
+      <p><strong data-i18n="info_season">Season:</strong> {{ info.season }}</p>
+      <p><strong data-i18n="info_water">Water Requirement:</strong> {{ info.water }}</p>
+      <p><strong data-i18n="info_yield">Expected Yield:</strong> {{ info.yield }}</p>
+      <p><strong data-i18n="info_fertilizer">Fertilizer Recommendation:</strong> {{ info.fertilizer }}</p>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="btn btn-success mt-3">
+      <i class="fa-solid fa-rotate-left"></i> <span data-i18n="btn_again">Try Another Prediction</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

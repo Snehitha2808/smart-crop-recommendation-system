@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container">
+  <h2 class="mb-4">📊 Admin Dashboard</h2>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card p-3 stat-card text-center shadow-sm">
+        <h6 class="text-muted">Total Predictions</h6>
+        <h2 class="fw-bold text-success">{{ total }}</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 stat-card text-center shadow-sm">
+        <h6 class="text-muted">Average Confidence</h6>
+        <h2 class="fw-bold text-success">{{ avg_conf }}%</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 stat-card text-center shadow-sm">
+        <h6 class="text-muted">Distinct Crops Recommended</h6>
+        <h2 class="fw-bold text-success">{{ crop_counts|length }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-3 shadow-sm mb-4">
+    <h5>Crop Recommendation Distribution</h5>
+    <canvas id="cropChart" height="100"></canvas>
+  </div>
+
+  <div class="card p-3 shadow-sm">
+    <h5>Recent Predictions (latest 50)</h5>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover">
+        <thead><tr><th>#</th><th>Crop</th><th>Confidence</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td>{{ r['id'] }}</td>
+            <td class="text-capitalize">{{ r['predicted_crop'] }}</td>
+            <td>{{ r['confidence'] }}%</td>
+            <td>{{ r['created_at'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  const cropCounts = {{ crop_counts|tojson }};
+  const ctx = document.getElementById('cropChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: Object.keys(cropCounts),
+      datasets: [{
+        label: 'Predictions',
+        data: Object.values(cropCounts),
+        backgroundColor: 'rgba(40, 167, 69, 0.7)'
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+</script>
+{% endblock %}

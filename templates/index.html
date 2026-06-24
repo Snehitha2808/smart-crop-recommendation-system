@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Home - Smart Crop Recommendation{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="text-center mb-4">
+    <h1 class="fw-bold" data-i18n="title">🌱 Smart Crop Recommendation System</h1>
+    <p class="text-muted" data-i18n="subtitle">Enter your soil nutrients and climate conditions to get the best crop recommendation.</p>
+  </div>
+
+  {% if error %}
+  <div class="alert alert-danger col-lg-8 mx-auto">{{ error }}</div>
+  {% endif %}
+
+  <div class="card shadow-sm col-lg-8 mx-auto p-4 form-card">
+    <form action="{{ url_for('predict_page') }}" method="POST" id="cropForm" novalidate>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" data-i18n="label_n">Nitrogen (N) kg/ha</label>
+          <input type="number" step="0.01" min="0" max="200" class="form-control" name="N" required placeholder="e.g. 90">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" data-i18n="label_p">Phosphorus (P) kg/ha</label>
+          <input type="number" step="0.01" min="0" max="200" class="form-control" name="P" required placeholder="e.g. 42">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" data-i18n="label_k">Potassium (K) kg/ha</label>
+          <input type="number" step="0.01" min="0" max="250" class="form-control" name="K" required placeholder="e.g. 43">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" data-i18n="label_temp">Temperature (&deg;C)</label>
+          <input type="number" step="0.01" min="-10" max="55" class="form-control" name="temperature" required placeholder="e.g. 25.5">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" data-i18n="label_humidity">Humidity (%)</label>
+          <input type="number" step="0.01" min="0" max="100" class="form-control" name="humidity" required placeholder="e.g. 80">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" data-i18n="label_ph">Soil pH</label>
+          <input type="number" step="0.01" min="0" max="14" class="form-control" name="ph" required placeholder="e.g. 6.5">
+        </div>
+        <div class="col-md-12">
+          <label class="form-label" data-i18n="label_rainfall">Rainfall (mm)</label>
+          <input type="number" step="0.01" min="0" max="500" class="form-control" name="rainfall" required placeholder="e.g. 200">
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-success flex-fill" data-i18n="btn_predict">
+          <i class="fa-solid fa-magnifying-glass-chart"></i> Recommend Crop
+        </button>
+        <button type="button" id="fetchWeatherBtn" class="btn btn-outline-secondary" data-i18n="btn_weather">
+          <i class="fa-solid fa-cloud-sun"></i> Autofill Weather
+        </button>
+      </div>
+      <small class="text-muted d-block mt-2" data-i18n="weather_note">
+        "Autofill Weather" uses your browser location + a weather API to fill temperature & humidity automatically (configure WEATHER_API_KEY in static/js/script.js).
+      </small>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+:root {
+  --green-deep: #1b5e20;
+  --green-mid: #2e7d32;
+  --green-light: #e8f5e9;
+  --accent: #66bb6a;
+}
+
+body {
+  background: linear-gradient(160deg, #f1f8f3 0%, #ffffff 60%);
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.navbar {
+  background: linear-gradient(90deg, var(--green-deep), var(--green-mid));
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+}
+
+.form-card, .result-card, .stat-card {
+  border: none;
+  border-radius: 16px;
+}
+
+.btn-success {
+  background-color: var(--green-mid);
+  border-color: var(--green-mid);
+}
+.btn-success:hover {
+  background-color: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+.result-icon {
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+.top3-card {
+  border-radius: 12px;
+  background: var(--green-light);
+  border: 1px solid #c8e6c9;
+}
+
+.stat-card {
+  background: var(--green-light);
+}
+
+footer {
+  background: var(--green-deep);
+  color: #fff;
+}
+
+@media (max-width: 576px) {
+  .navbar-brand { font-size: 1.1rem; }
+  h1 { font-size: 1.6rem; }
+}
